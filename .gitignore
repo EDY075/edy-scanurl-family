@@ -75,6 +75,7 @@ docs/**
 !docs/ARCHITECTURE.md
 !docs/DEPLOYMENT.md
 !docs/PLATFORMS.md
+!docs/README.md
 !docs/SECURITY.md
 !docs/TESTING.md
 
