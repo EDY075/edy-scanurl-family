@@ -2,6 +2,25 @@
   <img src="docs/assets/banner.svg" alt="EDY ScanURL Family — verifique antes de comprar" width="100%">
 </p>
 
+<p align="center">
+  <a href="https://edy-scanurl-family.pages.dev/"><img alt="Live Cloudflare Pages" src="https://img.shields.io/badge/Live-Cloudflare%20Pages-f38020?style=flat-square&logo=cloudflare&logoColor=white"></a>
+  <a href="https://edy-appsec-workbench.edy-scanurl-family-worker.workers.dev/?tab=fleet"><img alt="Status Ao Vivo" src="https://edy-appsec-fleet.edy-scanurl-family-worker.workers.dev/badge/site.svg?id=edy-scanurl-family"></a>
+  <img alt="React + TypeScript" src="https://img.shields.io/badge/React-TypeScript-149eca?style=flat-square&logo=react&logoColor=white">
+  <img alt="PWA Installable" src="https://img.shields.io/badge/PWA-Mobile%20%26%20Desktop-5A0FC8?style=flat-square">
+  <img alt="Android Capacitor" src="https://img.shields.io/badge/Android-Capacitor%20APK-3DDC84?style=flat-square&logo=android&logoColor=white">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-1e4d3b?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://edy-scanurl-family.pages.dev/"><strong>Abrir o EDY ScanURL Family →</strong></a> ·
+  <a href="#apresentação-em-vídeo">Demonstração</a> ·
+  <a href="#architecture">Arquitetura</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="docs/README.md">Documentação</a>
+</p>
+
+---
+
 # EDY ScanURL Family
 
 Aplicação defensiva, em português, para ajudar famílias a avaliar sinais públicos de uma loja antes de comprar. O usuário cola ou compartilha um link e recebe uma conclusão simples, os principais motivos, recomendações e a cobertura real da análise.
@@ -10,7 +29,15 @@ Aplicação defensiva, em português, para ajudar famílias a avaliar sinais pú
 
 ## Apresentação em vídeo
 
+### Walkthrough em vídeo
+
 https://github.com/user-attachments/assets/aa651fb7-86b4-4a85-8d87-a624db29d7a1
+
+### Navegação desktop e mobile
+
+<p align="center">
+  <img src="docs/assets/scanurl-tour.gif" alt="Demonstração visual do EDY ScanURL Family em desktop e mobile" width="880">
+</p>
 
 ## Live Demo
 
@@ -100,19 +127,22 @@ O APK não é versionado no repositório. Ele pode ser publicado futuramente com
 
 ## Architecture
 
-```text
-Web / Desktop PWA / Mobile PWA / Android Capacitor
-                         │ HTTPS
-                         ▼
-              Cloudflare Worker API
-          ┌──────────────┼──────────────┐
-          ▼              ▼              ▼
-     DNS / RDAP     fontes públicas  VirusTotal
+```mermaid
+flowchart LR
+  CLI["Web / Desktop PWA / Mobile PWA / Android Capacitor"] -- "HTTPS" --> WRK["Cloudflare Worker API (SSRF Guard + Rate Limit)"]
+  WRK --> DNS["DNS over HTTPS"]
+  WRK --> RDAP["RDAP & Registro"]
+  WRK --> PUB["Fontes Públicas"]
+  WRK --> VT["VirusTotal Read-Only (Worker Secret)"]
+  DNS --> AGG["Motor de Risco + Cobertura"]
+  RDAP --> AGG
+  PUB --> AGG
+  VT --> AGG
 ```
 
 O Worker aplica autenticação automática do cliente, rate limiting, normalização de domínio, proteção contra SSRF, limites de tempo/tamanho/redirecionamento e cache apenas de resultados públicos. O backend Node permanece preservado no monorepo para desenvolvimento e compatibilidade; a produção Family usa a implementação Worker separada.
 
-Veja [Architecture](docs/ARCHITECTURE.md) e [Deployment](docs/DEPLOYMENT.md).
+Veja [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Stack
 
@@ -229,6 +259,14 @@ docs/        documentação e imagens públicas
 
 O status **FINAL PRODUCTION VALIDATED** não foi atribuído. Worker e Web/PWA estão publicados, mas a confirmação física final em dispositivos reais permanece pendente.
 
-## License
+## Documentação organizada
 
-Distribuído sob a [MIT License](LICENSE).
+| Documento | O que você encontra |
+| --- | --- |
+| [docs/README.md](docs/README.md) | Índice central da documentação técnica |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arquitetura Worker, PWA e Android |
+| [docs/PLATFORMS.md](docs/PLATFORMS.md) | Matriz de suporte por plataforma |
+| [docs/SECURITY.md](docs/SECURITY.md) | Arquitetura de segurança e controles SSRF |
+| [docs/TESTING.md](docs/TESTING.md) | Evidências de testes unitários, E2E e PWA |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Guia de publicação e variáveis |
+| [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [LICENSE](LICENSE) | Política de segurança, histórico e licença MIT |
