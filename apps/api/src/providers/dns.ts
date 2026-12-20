@@ -18,7 +18,7 @@ export class DnsProvider implements ScanProvider<DnsData> {
   constructor(
     private readonly resolverFactory: () => Resolver = () => new Resolver(),
     private readonly addressLookup: (domain: string) => Promise<{ address: string; family: number }[]> =
-      (domain) => lookup(domain, { all: true, verbatim: true }),
+      (domain) => lookup(domain, { all: true, order: "verbatim" }),
   ) {}
 
   async execute(context: ProviderContext): Promise<ProviderResult<DnsData>> {

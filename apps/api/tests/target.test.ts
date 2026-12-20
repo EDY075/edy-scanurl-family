@@ -27,7 +27,7 @@ describe("target normalization", () => {
     ["https://example.com%00.evil", "MALFORMED_URL"],
     ["not-a-public-host", "INVALID_PUBLIC_DOMAIN"],
   ])("rejects hostile target %s", (input, reason) => {
-    expect(() => normalizeTarget(input)).toThrowError(TargetRejectedError);
+    expect(() => normalizeTarget(input)).toThrow(TargetRejectedError);
     try {
       normalizeTarget(input);
     } catch (error) {

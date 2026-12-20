@@ -2,10 +2,9 @@ import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
 import worker from '../src/index';
 import type { Env } from '../src/types';
-import planned from '../../../docs/web-pwa/planned-origin.json';
 
 // Planning only: no deploy, remote configuration, identity storage or secrets.
-const origin = planned.PLANNED_ORIGIN;
+const origin = 'https://edy-scanurl-family.pages.dev';
 const audience = 'https://edy-scanurl-family-api.edy-scanurl-family-worker.workers.dev';
 const bindings = { ...(env as unknown as Env), WEB_ALLOWED_ORIGINS: origin, ALLOW_BROWSER_REVIEW: 'false' };
 const request = (path: string, init: RequestInit = {}, source = origin) => {

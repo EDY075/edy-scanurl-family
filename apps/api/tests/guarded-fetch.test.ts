@@ -21,7 +21,7 @@ describe("GuardedFetcher crawl controls", () => {
         const url = new URL(input);
         return Promise.resolve({ requestUrl: url, origin: url.origin, domain: url.hostname, persistedTarget: `${url.origin}/`, addresses: [{ address: "127.0.0.1", family: 4 }] });
       },
-      assertConnectedAddress(addressValue: string): void { void addressValue; },
+      assertConnectedAddress(addressValue: string): void { expect(addressValue).toBe("127.0.0.1"); },
     };
     const fetcher = new GuardedFetcher(guard as never);
     await expect(fetcher.fetch(`http://public.example:${String(address.port)}/`, {
@@ -44,7 +44,7 @@ describe("GuardedFetcher crawl controls", () => {
         const url = new URL(input);
         return Promise.resolve({ requestUrl: url, origin: url.origin, domain: url.hostname, persistedTarget: `${url.origin}/`, addresses: [{ address: "127.0.0.1", family: 4 }] });
       },
-      assertConnectedAddress(addressValue: string): void { void addressValue; },
+      assertConnectedAddress(addressValue: string): void { expect(addressValue).toBe("127.0.0.1"); },
     };
     const fetcher = new GuardedFetcher(guard as never);
     await expect(fetcher.fetch(`http://public.example:${String(address.port)}/`, {
@@ -74,7 +74,7 @@ describe("GuardedFetcher crawl controls", () => {
         const url = new URL(input);
         return Promise.resolve({ requestUrl: url, origin: url.origin, domain: url.hostname, persistedTarget: `${url.origin}/`, addresses: [{ address: "127.0.0.1", family: 4 }] });
       },
-      assertConnectedAddress(addressValue: string): void { void addressValue; },
+      assertConnectedAddress(addressValue: string): void { expect(addressValue).toBe("127.0.0.1"); },
     };
     const fetcher = new GuardedFetcher(guard as never);
     await expect(fetcher.fetch(`http://public.example:${String(address.port)}/`, {

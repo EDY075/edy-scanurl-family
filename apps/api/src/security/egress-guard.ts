@@ -27,7 +27,7 @@ export class EgressGuard {
 }
 
 async function defaultResolve(hostname: string): Promise<{ address: string; family: 4 | 6 }[]> {
-  const results = await lookup(hostname, { all: true, verbatim: true });
+  const results = await lookup(hostname, { all: true, order: "verbatim" });
   return results.flatMap((entry) => entry.family === 4 || entry.family === 6
     ? [{ address: entry.address, family: entry.family }]
     : []);

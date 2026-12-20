@@ -216,6 +216,7 @@ Requisitos: Node.js `24.17.0` ou superior e npm.
 
 ```bash
 npm ci
+npm run build --workspace=@edy-scanurl/core
 npm run typecheck
 npm test
 npm run web:build
